@@ -2,11 +2,11 @@ using System;
 
 public abstract class Goal
 {
-    private string _shortName;
-    private string _description;
-    private string _points;
+    protected string _shortName;
+    protected string _description;
+    protected int _points;
 
-    public Goal(string name, string description, string points)
+    public Goal(string name, string description, int points)
     {
         _shortName = name;
         _description = description;
@@ -18,7 +18,8 @@ public abstract class Goal
 
     public virtual string GetDetailsString()
     {
-        return "";
+        string checkbox = IsComplete() ? "[x]" : "[ ]";
+        return $"{checkbox} {_shortName} ({_description})";
     }
 
     public abstract string GetStringRepresentation();
